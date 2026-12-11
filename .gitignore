@@ -1,0 +1,11 @@
+# Proteger credenciales de Google
+credenciales/
+*.json
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Entorno virtual
+venv/
+.env
