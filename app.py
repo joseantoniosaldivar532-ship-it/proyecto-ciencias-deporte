@@ -25,22 +25,28 @@ ID_HOJA = "1TaT9pacslUlYRrTxuAZZ-JkGrnA7HeWdrSVNsZqirH0"
 
 @st.cache_data(ttl=30)
 def obtener_datos():
-    if "gcp_service_account" in st.secrets:
-    credenciales = Credentials.from_service_account_info(
-        dict(st.secrets["gcp_service_account"]),
-        scopes=ALCANCES
-    )
-else:
-    credenciales = Credentials.from_service_account_file(
-        ARCHIVO_CREDENCIALES,
-        scopes=ALCANCES
-    )
-    )
+    try:
+        datos_credenciales = dict(st.secrets["gcp_service_account"])
+        credenciales = Credentials.from_service_account_info(
+            datos_credenciales,
+            scopes=ALCANCES
+        )
+    except Exception:
+        credenciales = Credentials.from_service_account_file(
+            ARCHIVO_CREDENCIALES,
+            scopes=ALCANCES
+        )
 
     cliente = gspread.authorize(credenciales)
     hoja = cliente.open_by_key(ID_HOJA).sheet1
-
     datos = hoja.get_all_records()
+
+    return pd.DataFrame(datos)
+
+    cliente = gspread.authorize(credenciales)
+    hoja = cliente.open_by_key(ID_HOJA).sheet1
+    datos = hoja.get_all_records()
+
     return pd.DataFrame(datos)
 
 # Título
