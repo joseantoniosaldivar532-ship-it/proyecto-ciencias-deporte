@@ -25,9 +25,16 @@ ID_HOJA = "1TaT9pacslUlYRrTxuAZZ-JkGrnA7HeWdrSVNsZqirH0"
 
 @st.cache_data(ttl=30)
 def obtener_datos():
+    if "gcp_service_account" in st.secrets:
+    credenciales = Credentials.from_service_account_info(
+        dict(st.secrets["gcp_service_account"]),
+        scopes=ALCANCES
+    )
+else:
     credenciales = Credentials.from_service_account_file(
         ARCHIVO_CREDENCIALES,
         scopes=ALCANCES
+    )
     )
 
     cliente = gspread.authorize(credenciales)
